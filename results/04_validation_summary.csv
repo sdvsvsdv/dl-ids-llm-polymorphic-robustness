@@ -1,0 +1,3 @@
+source,input_rows,kept,discarded,discard_rate_%
+llm,685,685,0,0.0
+scripted,685,685,0,0.0

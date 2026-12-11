@@ -1,0 +1,7 @@
+source,class,median_abs_smd,median_ks,max_ks,verdict
+llm,BruteForce,0.24752432629029303,0.2304,0.5138,different but related
+llm,DoS_Hulk,0.13630442053963363,0.1986379746835443,0.5135367088607595,different but related
+llm,PortScan,0.18001687580344075,0.32027272727272726,0.581939393939394,different but related
+scripted,BruteForce,0.07748193026690252,0.233,0.2706,different but related
+scripted,DoS_Hulk,0.06936364612888989,0.18422278481012658,0.46582278481012657,different but related
+scripted,PortScan,0.04326761081408093,0.11185454545454546,0.5682969696969697,different but related

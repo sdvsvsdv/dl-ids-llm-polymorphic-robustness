@@ -1,0 +1,28 @@
+rule,real_attack_pass_rate,applied
+Fwd Packet Length: Max >= Min,1.0,True
+Fwd Packet Length: Min <= Mean <= Max,1.0,True
+Bwd Packet Length: Max >= Min,1.0,True
+Bwd Packet Length: Min <= Mean <= Max,1.0,True
+Flow IAT: Max >= Min,1.0,True
+Flow IAT: Min <= Mean <= Max,1.0,True
+Fwd IAT: Max >= Min,1.0,True
+Fwd IAT: Min <= Mean <= Max,1.0,True
+Bwd IAT: Max >= Min,1.0,True
+Bwd IAT: Min <= Mean <= Max,1.0,True
+Active: Max >= Min,1.0,True
+Active: Min <= Mean <= Max,1.0,True
+Idle: Max >= Min,1.0,True
+Idle: Min <= Mean <= Max,1.0,True
+Max Packet Length >= Min Packet Length,1.0,True
+Min <= Packet Length Mean <= Max,1.0,True
+Total Fwd Packets >= 1,1.0,True
+Flow IAT Max <= Flow Duration,0.9790972222222222,False
+Fwd IAT Total <= Flow Duration,0.9515856481481482,False
+Bwd IAT Total <= Flow Duration,0.9427546296296296,False
+Fwd IAT Max <= Flow Duration,0.9790972222222222,False
+Bwd IAT Max <= Flow Duration,0.9885532407407407,True
+Flow Packets/s consistent with duration,1.0,True
+Fwd Packets/s consistent with duration,1.0,True
+Bwd Packets/s consistent with duration,1.0,True
+Flow Bytes/s consistent with duration,1.0,True
+Fwd Packet Length Mean = Fwd bytes / Fwd packets,1.0,True

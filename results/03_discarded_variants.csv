@@ -1,0 +1,123 @@
+source,Label,style,source_row_id,batch_id,check,reason
+llm,DoS_Hulk,extended_duration_low_rate,77934,DoS_Hulk__extended_duration_low_rate__b001,3_consistency,recomputed derived value outside class bounds: Flow Packets/s
+llm,DoS_Hulk,high_variance_clustered,128408,DoS_Hulk__high_variance_clustered__b003,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+llm,DoS_Hulk,high_variance_clustered,132776,DoS_Hulk__high_variance_clustered__b003,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+llm,DoS_Hulk,mixed_shift,82506,DoS_Hulk__mixed_shift__b002,3_consistency,rule failed: Bwd IAT: Max >= Min
+llm,PortScan,high_variance_clustered,40454,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Bwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,45823,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,48956,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Bwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,50632,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Bwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,51961,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,54660,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Bwd IAT: Min <= Mean <= Max
+llm,PortScan,high_variance_clustered,55235,PortScan__high_variance_clustered__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,mixed_shift,7575,PortScan__mixed_shift__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,mixed_shift,20156,PortScan__mixed_shift__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,mixed_shift,56754,PortScan__mixed_shift__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,1644,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,6273,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,15799,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,18147,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,18290,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,20156,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,23631,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,23838,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,25498,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,27765,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,28671,PortScan__reduced_magnitude__b000,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,30441,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,31728,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,34368,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,43896,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,48414,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,48956,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,50049,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,50632,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,51961,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,54660,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,PortScan,reduced_magnitude,62839,PortScan__reduced_magnitude__b001,3_consistency,rule failed: Fwd IAT: Min <= Mean <= Max
+llm,DoS_Hulk,high_variance_clustered,128668,DoS_Hulk__high_variance_clustered__b003,4_fixed_integrity,"fixed feature changed: PSH Flag Count, ACK Flag Count"
+llm,PortScan,extended_duration_low_rate,23658,PortScan__extended_duration_low_rate__b000,5_copies,identical to a real training flow
+llm,PortScan,extended_duration_low_rate,25498,PortScan__extended_duration_low_rate__b000,5_copies,identical to a real training flow
+llm,PortScan,extended_duration_low_rate,50049,PortScan__extended_duration_low_rate__b001,5_copies,identical to a real training flow
+scripted,DoS_Hulk,random_scaling,1361,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,BruteForce,random_scaling,10114,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,10114,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,12225,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,13301,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,13301,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,PortScan,random_scaling,17330,,3_consistency,recomputed derived value outside class bounds: Flow Bytes/s
+scripted,PortScan,random_scaling,17330,,3_consistency,recomputed derived value outside class bounds: Flow Bytes/s
+scripted,BruteForce,random_scaling,17963,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,17963,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,20646,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,20646,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,22714,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,DoS_Hulk,random_scaling,27020,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,BruteForce,random_scaling,34529,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,39649,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,39666,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,BruteForce,random_scaling,40153,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,40153,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,49173,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,49173,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,49173,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,56963,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,56963,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,61304,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,64033,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,64033,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,BruteForce,random_scaling,67772,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,67772,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,71210,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,BruteForce,random_scaling,71919,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,74032,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,77934,,3_consistency,recomputed derived value outside class bounds: Flow Packets/s
+scripted,DoS_Hulk,random_scaling,77934,,3_consistency,recomputed derived value outside class bounds: Flow Packets/s
+scripted,DoS_Hulk,random_scaling,77934,,3_consistency,recomputed derived value outside class bounds: Flow Packets/s
+scripted,DoS_Hulk,random_scaling,77934,,3_consistency,recomputed derived value outside class bounds: Flow Packets/s
+scripted,DoS_Hulk,random_scaling,80916,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,86312,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,BruteForce,random_scaling,89754,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,96284,,3_consistency,recomputed derived value outside class bounds: Bwd Packet Length Mean
+scripted,BruteForce,random_scaling,100483,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,100483,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,100483,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,103165,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,103165,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,103165,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,109128,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,DoS_Hulk,random_scaling,109128,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,109128,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,BruteForce,random_scaling,112422,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,128668,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,131219,,3_consistency,recomputed derived value outside class bounds: Packet Length Variance
+scripted,DoS_Hulk,random_scaling,133502,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,BruteForce,random_scaling,135593,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,135593,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,135593,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,138697,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,140611,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,143974,,3_consistency,recomputed derived value outside class bounds: Bwd Packet Length Mean
+scripted,BruteForce,random_scaling,157423,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,157671,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,158620,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,158620,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,DoS_Hulk,random_scaling,159949,,3_consistency,recomputed derived value outside class bounds: Fwd Packets/s
+scripted,BruteForce,random_scaling,168851,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,BruteForce,random_scaling,169408,,3_consistency,recomputed derived value outside class bounds: Fwd Packet Length Mean
+scripted,PortScan,random_scaling,25438,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,PortScan,random_scaling,25438,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,PortScan,random_scaling,25438,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,PortScan,random_scaling,25438,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,PortScan,random_scaling,25438,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,62924,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,62924,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,62924,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,63413,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,82506,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,82506,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,82506,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,88966,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,88966,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,DoS_Hulk,random_scaling,88966,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration
+scripted,BruteForce,random_scaling,91280,,3_consistency,rule failed: Bwd IAT Max <= Flow Duration

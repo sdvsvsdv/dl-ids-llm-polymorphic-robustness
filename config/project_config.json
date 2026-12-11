@@ -44,6 +44,15 @@
     "PortScan": 2,
     "BruteForce": 3
   },
+  "model_names": [
+    "RandomForest",
+    "MLP",
+    "CNN1D",
+    "LSTM",
+    "Transformer",
+    "GNN",
+    "ResNet"
+  ],
   "data_seed": 42,
   "model_seeds": [
     42,

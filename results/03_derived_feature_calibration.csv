@@ -1,0 +1,8 @@
+derived_feature,kind,real_attack_match_rate,reconciled
+Flow Packets/s,rate,1.0,True
+Fwd Packets/s,rate,1.0,True
+Bwd Packets/s,rate,1.0,True
+Flow Bytes/s,rate,1.0,True
+Fwd Packet Length Mean,ratio,1.0,True
+Bwd Packet Length Mean,ratio,1.0,True
+Packet Length Variance,square,1.0,True

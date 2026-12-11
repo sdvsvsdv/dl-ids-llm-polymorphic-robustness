@@ -8,8 +8,10 @@ import joblib
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (accuracy_score, precision_recall_fscore_support, confusion_matrix)
 
-MODEL_NAMES = ['RandomForest', 'MLP', 'CNN1D', 'LSTM']
-DL_MODELS = ['MLP', 'CNN1D', 'LSTM']
+MODEL_NAMES = ['RandomForest', 'MLP', 'CNN1D', 'LSTM', 'Transformer', 'GNN', 'ResNet']
+DL_MODELS = [m for m in MODEL_NAMES if m != 'RandomForest']
+MODEL_COLORS = {'RandomForest': '#4a4a4a', 'MLP': '#2f6db5', 'CNN1D': '#d1495b', 'LSTM': '#00798c',
+                'Transformer': '#7b4fa3', 'GNN': '#edae49', 'ResNet': '#3f8f3f'}
 
 RF_HPARAMS = {'n_estimators': 150, 'n_jobs': -1}
 DL_HPARAMS = {'lr': 1e-3, 'batch_size': 512, 'max_epochs': 40, 'patience': 5, 'min_delta': 1e-4,
@@ -22,6 +24,9 @@ def set_seed(seed):
     torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
+    # attention (Transformer): use the plain math kernel, the fused CUDA kernels are not reproducible
+    torch.backends.cuda.enable_flash_sdp(False)
+    torch.backends.cuda.enable_mem_efficient_sdp(False)
     os.environ['PYTHONHASHSEED'] = str(seed)
 
 
@@ -68,13 +73,129 @@ class LSTMNet(nn.Module):
         return self.head(h[-1])
 
 
-def build_dl_model(name, n_features, n_classes):
+class _FeatureTokenizer(nn.Module):
+    """Turns each scalar feature into its own learned vector: token_i = x_i * w_i + b_i."""
+
+    def __init__(self, in_features, dim):
+        super().__init__()
+        self.weight = nn.Parameter(torch.empty(in_features, dim))
+        self.bias = nn.Parameter(torch.empty(in_features, dim))
+        nn.init.normal_(self.weight, std=dim ** -0.5)
+        nn.init.normal_(self.bias, std=dim ** -0.5)
+
+    def forward(self, x):
+        return x.unsqueeze(-1) * self.weight + self.bias      # (B, F) -> (B, F, D)
+
+
+class FTTransformer(nn.Module):
+    """Feature-Tokenizer Transformer: one token per flow feature plus a [CLS] token."""
+
+    def __init__(self, in_features, num_classes, dim=64, heads=4, layers=2, ffn=128, dropout=0.1):
+        super().__init__()
+        self.tokenizer = _FeatureTokenizer(in_features, dim)
+        self.cls = nn.Parameter(torch.empty(1, 1, dim))
+        nn.init.normal_(self.cls, std=dim ** -0.5)
+        self.layers = nn.ModuleList([
+            nn.TransformerEncoderLayer(dim, heads, ffn, dropout, activation='gelu', batch_first=True, norm_first=True)
+            for _ in range(layers)])
+        self.head = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, num_classes))
+
+    def forward(self, x):
+        tokens = self.tokenizer(x)
+        h = torch.cat([self.cls.expand(len(x), -1, -1), tokens], dim=1)
+        for layer in self.layers:
+            h = layer(h)
+        return self.head(h[:, 0])                             # classify from [CLS]
+
+
+def feature_adjacency(X, threshold=0.1, floor=0.01, max_rows=100000):
+    """Feature-graph prior from training data: |Pearson correlation| between features, weak edges
+    reduced to a small floor (so they can still be learned), unit self-loops. Returns (F, F)."""
+    X = torch.as_tensor(X, dtype=torch.float32)
+    if len(X) > max_rows:
+        X = X[::len(X) // max_rows + 1]
+    Z = X.double() - X.double().mean(dim=0)
+    Z = Z / Z.norm(dim=0).clamp_min(1e-12)                    # constant features -> zero column
+    A = (Z.T @ Z).abs().clamp(0, 1)
+    A = torch.where(A >= threshold, A, torch.zeros_like(A)) + floor
+    A.fill_diagonal_(1.0)
+    return A.float()
+
+
+class _GraphConv(nn.Module):
+    def __init__(self, dim, dropout):
+        super().__init__()
+        self.linear = nn.Linear(dim, dim)
+        self.norm = nn.LayerNorm(dim)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, h, A):
+        msg = torch.matmul(A, self.linear(h))                 # (F, F) x (B, F, D)
+        return h + self.drop(torch.nn.functional.gelu(self.norm(msg)))
+
+
+class FeatureGraphGCN(nn.Module):
+    """GCN over a graph whose nodes are the flow features. The correlation prior is stored in the
+    checkpoint as a buffer; a learned symmetric gate rescales every edge."""
+
+    def __init__(self, in_features, num_classes, adjacency=None, dim=32, layers=2, dropout=0.1):
+        super().__init__()
+        if adjacency is None:                                 # placeholder, overwritten by load_state_dict
+            adjacency = torch.eye(in_features)
+        self.register_buffer('adj_prior', torch.as_tensor(adjacency, dtype=torch.float32).clone())
+        self.edge_logits = nn.Parameter(torch.zeros(in_features, in_features))
+        self.embed = _FeatureTokenizer(in_features, dim)      # node value + node identity
+        self.convs = nn.ModuleList([_GraphConv(dim, dropout) for _ in range(layers)])
+        self.head = nn.Sequential(nn.LayerNorm(2 * dim), nn.Linear(2 * dim, 64), nn.GELU(), nn.Dropout(dropout),
+                                  nn.Linear(64, num_classes))
+
+    def adjacency(self):
+        A = self.adj_prior * 2 * torch.sigmoid((self.edge_logits + self.edge_logits.T) / 2)
+        d = A.sum(dim=1).clamp_min(1e-12).pow(-0.5)
+        return d[:, None] * A * d[None, :]                    # D^-1/2 A D^-1/2
+
+    def forward(self, x):
+        A = self.adjacency()
+        h = self.embed(x)
+        for conv in self.convs:
+            h = conv(h, A)
+        return self.head(torch.cat([h.mean(dim=1), h.amax(dim=1)], dim=1))   # global mean + max pooling
+
+
+class _ResidualBlock(nn.Module):
+    def __init__(self, dim, hidden, dropout):
+        super().__init__()
+        self.block = nn.Sequential(nn.LayerNorm(dim), nn.Linear(dim, hidden), nn.SiLU(), nn.Dropout(dropout),
+                                   nn.Linear(hidden, dim))
+
+    def forward(self, x):
+        return x + self.block(x)
+
+
+class TabularResNet(nn.Module):
+    def __init__(self, in_features, num_classes, dim=128, hidden=256, blocks=2, dropout=0.2):
+        super().__init__()
+        self.proj = nn.Linear(in_features, dim)
+        self.blocks = nn.Sequential(*[_ResidualBlock(dim, hidden, dropout) for _ in range(blocks)])
+        self.head = nn.Sequential(nn.LayerNorm(dim), nn.SiLU(), nn.Linear(dim, num_classes))
+
+    def forward(self, x):
+        return self.head(self.blocks(self.proj(x)))
+
+
+def build_dl_model(name, n_features, n_classes, adjacency=None):
     if name == 'MLP':
         return MLP(n_features, n_classes)
     if name == 'CNN1D':
         return CNN1D(n_features, n_classes)
     if name == 'LSTM':
         return LSTMNet(n_features, n_classes)
+    if name == 'Transformer':
+        return FTTransformer(n_features, n_classes)
+    if name == 'GNN':
+        return FeatureGraphGCN(n_features, n_classes, adjacency=adjacency)
+    if name == 'ResNet':
+        return TabularResNet(n_features, n_classes)
     raise ValueError(f'unknown DL model {name}')
 
 
@@ -106,7 +227,8 @@ def train_dl(name, X_tr, y_tr, X_va, y_va, seed, n_classes, device=None, class_w
     Xva = torch.as_tensor(X_va, dtype=torch.float32, device=device)
     yva = torch.as_tensor(y_va, dtype=torch.long, device=device)
 
-    model = build_dl_model(name, Xtr.shape[1], n_classes).to(device)
+    adjacency = feature_adjacency(Xtr.cpu()) if name == 'GNN' else None   # from training rows only
+    model = build_dl_model(name, Xtr.shape[1], n_classes, adjacency=adjacency).to(device)
     w = None
     if class_weights is not None:
         w = torch.as_tensor([class_weights[i] for i in range(n_classes)], dtype=torch.float32, device=device)

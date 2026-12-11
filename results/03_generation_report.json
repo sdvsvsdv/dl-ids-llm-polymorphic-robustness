@@ -1,0 +1,133 @@
+{
+  "plan": {
+    "batches": 60,
+    "done": 29,
+    "failed": 0,
+    "done_via": {
+      "manual": 29
+    }
+  },
+  "api_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "llm_rows_requested_in_done_batches": 725,
+  "validation": {
+    "llm": {
+      "source": "llm",
+      "input_rows": 725,
+      "discard_1_format": 0,
+      "discard_2_range": 0,
+      "discard_3_consistency": 36,
+      "discard_4_fixed_integrity": 1,
+      "discard_5_copies": 3,
+      "clip": {
+        "rows_with_clipped_values": 22,
+        "values_clipped_low": 1,
+        "values_clipped_high": 24,
+        "most_clipped_features": {
+          "Bwd IAT Std": 16,
+          "Fwd Packet Length Max": 3,
+          "Flow IAT Min": 2,
+          "Fwd IAT Min": 2,
+          "Flow Duration": 1,
+          "Flow Packets/s": 1
+        }
+      },
+      "values_rounded": 246,
+      "values_reconciled": {
+        "Flow Packets/s": 0,
+        "Fwd Packets/s": 0,
+        "Bwd Packets/s": 0,
+        "Flow Bytes/s": 1,
+        "Fwd Packet Length Mean": 0,
+        "Bwd Packet Length Mean": 0,
+        "Packet Length Variance": 0
+      },
+      "rule_fail_counts": {
+        "Fwd IAT: Min <= Mean <= Max": 28,
+        "Bwd IAT: Max >= Min": 1,
+        "Bwd IAT: Min <= Mean <= Max": 29,
+        "Bwd IAT Max <= Flow Duration": 2
+      },
+      "fixed_values_changed": 2,
+      "fixed_changed_by_feature": {
+        "PSH Flag Count": 1,
+        "ACK Flag Count": 1
+      },
+      "kept": 685,
+      "discarded": 40
+    },
+    "scripted": {
+      "source": "scripted",
+      "input_rows": 2160,
+      "discard_1_format": 0,
+      "discard_2_range": 0,
+      "discard_3_consistency": 82,
+      "discard_4_fixed_integrity": 0,
+      "discard_5_copies": 0,
+      "clip": {
+        "rows_with_clipped_values": 729,
+        "values_clipped_low": 32,
+        "values_clipped_high": 2649,
+        "most_clipped_features": {
+          "Total Length of Bwd Packets": 291,
+          "Fwd Packet Length Max": 198,
+          "Idle Max": 162,
+          "Bwd Header Length": 160,
+          "Fwd IAT Max": 151,
+          "Flow Duration": 147,
+          "Fwd IAT Total": 138,
+          "Bwd Packet Length Max": 137
+        }
+      },
+      "values_rounded": 0,
+      "values_reconciled": {
+        "Flow Packets/s": 1060,
+        "Fwd Packets/s": 1089,
+        "Bwd Packets/s": 1061,
+        "Flow Bytes/s": 1144,
+        "Fwd Packet Length Mean": 90,
+        "Bwd Packet Length Mean": 295,
+        "Packet Length Variance": 1763
+      },
+      "rule_fail_counts": {
+        "Bwd IAT Max <= Flow Duration": 16
+      },
+      "fixed_values_changed": 0,
+      "fixed_changed_by_feature": {},
+      "kept": 2078,
+      "discarded": 82,
+      "matched_to_llm_count": {
+        "before": 2078,
+        "after": 685
+      }
+    }
+  },
+  "saved_rows": {
+    "llm": 685,
+    "scripted": 685
+  },
+  "kept_per_class_style": {
+    "llm": {
+      "('BruteForce', 'extended_duration_low_rate')": 50,
+      "('BruteForce', 'high_variance_clustered')": 25,
+      "('BruteForce', 'mixed_shift')": 25,
+      "('BruteForce', 'reduced_magnitude')": 25,
+      "('DoS_Hulk', 'extended_duration_low_rate')": 99,
+      "('DoS_Hulk', 'high_variance_clustered')": 97,
+      "('DoS_Hulk', 'mixed_shift')": 99,
+      "('DoS_Hulk', 'reduced_magnitude')": 100,
+      "('PortScan', 'extended_duration_low_rate')": 47,
+      "('PortScan', 'high_variance_clustered')": 43,
+      "('PortScan', 'mixed_shift')": 47,
+      "('PortScan', 'reduced_magnitude')": 28
+    },
+    "scripted": {
+      "('BruteForce', 'random_scaling')": 125,
+      "('DoS_Hulk', 'random_scaling')": 395,
+      "('PortScan', 'random_scaling')": 165
+    }
+  }
+}

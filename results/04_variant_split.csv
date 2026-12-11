@@ -1,0 +1,5 @@
+Label,variant_train_pool,variant_test_heldout,scripted_control (E3)
+DoS_Hulk,237,158,395
+PortScan,99,66,165
+BruteForce,78,47,125
+TOTAL,414,271,685

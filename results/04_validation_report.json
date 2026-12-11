@@ -1,0 +1,108 @@
+{
+  "input_rows": 1370,
+  "kept_rows": 1370,
+  "discarded_rows": 0,
+  "discard_rate": 0.0,
+  "range_mode": "clip",
+  "clip_report": {
+    "rows_with_out_of_range_values": 0,
+    "values_clipped_low": 0,
+    "values_clipped_high": 0,
+    "most_clipped_features": {
+      "Destination Port": 0,
+      "Flow Duration": 0,
+      "Total Fwd Packets": 0,
+      "Total Backward Packets": 0,
+      "Total Length of Fwd Packets": 0,
+      "Total Length of Bwd Packets": 0,
+      "Fwd Packet Length Max": 0,
+      "Fwd Packet Length Min": 0,
+      "Fwd Packet Length Mean": 0,
+      "Fwd Packet Length Std": 0
+    }
+  },
+  "rules_applied": [
+    "Fwd Packet Length: Max >= Min",
+    "Fwd Packet Length: Min <= Mean <= Max",
+    "Bwd Packet Length: Max >= Min",
+    "Bwd Packet Length: Min <= Mean <= Max",
+    "Flow IAT: Max >= Min",
+    "Flow IAT: Min <= Mean <= Max",
+    "Fwd IAT: Max >= Min",
+    "Fwd IAT: Min <= Mean <= Max",
+    "Bwd IAT: Max >= Min",
+    "Bwd IAT: Min <= Mean <= Max",
+    "Active: Max >= Min",
+    "Active: Min <= Mean <= Max",
+    "Idle: Max >= Min",
+    "Idle: Min <= Mean <= Max",
+    "Max Packet Length >= Min Packet Length",
+    "Min <= Packet Length Mean <= Max",
+    "Total Fwd Packets >= 1",
+    "Bwd IAT Max <= Flow Duration",
+    "Flow Packets/s consistent with duration",
+    "Fwd Packets/s consistent with duration",
+    "Bwd Packets/s consistent with duration",
+    "Flow Bytes/s consistent with duration",
+    "Fwd Packet Length Mean = Fwd bytes / Fwd packets"
+  ],
+  "rule_fail_counts": {
+    "Fwd Packet Length: Max >= Min": 0,
+    "Fwd Packet Length: Min <= Mean <= Max": 0,
+    "Bwd Packet Length: Max >= Min": 0,
+    "Bwd Packet Length: Min <= Mean <= Max": 0,
+    "Flow IAT: Max >= Min": 0,
+    "Flow IAT: Min <= Mean <= Max": 0,
+    "Fwd IAT: Max >= Min": 0,
+    "Fwd IAT: Min <= Mean <= Max": 0,
+    "Bwd IAT: Max >= Min": 0,
+    "Bwd IAT: Min <= Mean <= Max": 0,
+    "Active: Max >= Min": 0,
+    "Active: Min <= Mean <= Max": 0,
+    "Idle: Max >= Min": 0,
+    "Idle: Min <= Mean <= Max": 0,
+    "Max Packet Length >= Min Packet Length": 0,
+    "Min <= Packet Length Mean <= Max": 0,
+    "Total Fwd Packets >= 1": 0,
+    "Bwd IAT Max <= Flow Duration": 0,
+    "Flow Packets/s consistent with duration": 0,
+    "Fwd Packets/s consistent with duration": 0,
+    "Bwd Packets/s consistent with duration": 0,
+    "Flow Bytes/s consistent with duration": 0,
+    "Fwd Packet Length Mean = Fwd bytes / Fwd packets": 0
+  },
+  "per_source": [
+    {
+      "source": "llm",
+      "input_rows": 685,
+      "kept": 685,
+      "discarded": 0,
+      "discard_rate_%": 0.0
+    },
+    {
+      "source": "scripted",
+      "input_rows": 685,
+      "kept": 685,
+      "discarded": 0,
+      "discard_rate_%": 0.0
+    }
+  ],
+  "kept_per_source_class": {
+    "BruteForce": {
+      "llm": 125,
+      "scripted": 125
+    },
+    "DoS_Hulk": {
+      "llm": 395,
+      "scripted": 395
+    },
+    "PortScan": {
+      "llm": 165,
+      "scripted": 165
+    }
+  },
+  "files": [
+    "llm_variants.csv",
+    "scripted_variants.csv"
+  ]
+}

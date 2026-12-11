@@ -1,0 +1,8 @@
+model,train_time_s,inference_time_s,epochs_run,best_epoch
+RandomForest,39.92,1.48,,
+MLP,21.35,0.06,29.33,24.33
+CNN1D,42.5,0.15,35.67,32.0
+LSTM,21.12,0.36,18.33,13.33
+Transformer,228.16,2.72,22.33,17.33
+GNN,50.03,0.5,29.0,25.0
+ResNet,21.86,0.08,21.33,16.33

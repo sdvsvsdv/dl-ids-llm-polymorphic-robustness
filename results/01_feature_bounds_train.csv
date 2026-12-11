@@ -1,0 +1,60 @@
+,min,p01,median,p99,max,role
+Destination Port,0.0,21.0,80.0,59673.01000000001,65417.0,fixed
+Flow Duration,1.0,3.0,31178.0,117447507.68,119999872.0,mutable
+Total Fwd Packets,1.0,1.0,2.0,38.0,1301.0,mutable
+Total Backward Packets,0.0,0.0,2.0,44.0,1881.0,mutable
+Total Length of Fwd Packets,0.0,0.0,66.0,5058.020000000019,820328.0,mutable
+Total Length of Bwd Packets,0.0,0.0,136.0,50505.380000000354,4043660.0,mutable
+Fwd Packet Length Max,0.0,0.0,38.0,1729.0,24820.0,mutable
+Fwd Packet Length Min,0.0,0.0,0.0,65.0,1472.0,mutable
+Fwd Packet Length Mean,0.0,0.0,34.70000076293945,318.4630862426772,4011.76318359375,mutable
+Fwd Packet Length Std,0.0,0.0,0.0,616.6586572265646,5201.98876953125,mutable
+Bwd Packet Length Max,0.0,0.0,79.0,10136.0,11595.0,mutable
+Bwd Packet Length Min,0.0,0.0,0.0,226.0,1460.0,mutable
+Bwd Packet Length Mean,0.0,0.0,71.0,2319.0,3865.0,mutable
+Bwd Packet Length Std,0.0,0.0,0.0,4095.566162109375,6694.37646484375,mutable
+Flow Bytes/s,0.0,0.0,4011.598388671875,10300000.0,2070000000.0,mutable
+Flow Packets/s,0.02088797651231289,0.10000002540647984,118.22427368164062,666666.6875,3000000.0,mutable
+Flow IAT Mean,0.5,2.5,10875.83349609375,12200000.0,95700000.0,mutable
+Flow IAT Std,0.0,0.0,497.8345642089844,32500000.0,84800000.0,mutable
+Flow IAT Max,1.0,3.0,30799.0,100000000.0,120000000.0,mutable
+Flow IAT Min,0.0,0.0,11.0,189208.37000000034,95700000.0,mutable
+Fwd IAT Total,0.0,0.0,48.0,117000000.0,120000000.0,mutable
+Fwd IAT Mean,0.0,0.0,48.0,32500000.0,120000000.0,mutable
+Fwd IAT Std,0.0,0.0,0.0,49400000.0,83600000.0,mutable
+Fwd IAT Max,0.0,0.0,48.0,100000000.0,120000000.0,mutable
+Fwd IAT Min,0.0,0.0,1.0,10000000.0,120000000.0,mutable
+Bwd IAT Total,0.0,0.0,3.0,116000000.0,120000000.0,mutable
+Bwd IAT Mean,0.0,0.0,3.0,25100000.0,120000000.0,mutable
+Bwd IAT Std,0.0,0.0,0.0,43900000.0,82000000.0,mutable
+Bwd IAT Max,0.0,0.0,3.0,99900000.0,120000000.0,mutable
+Bwd IAT Min,0.0,0.0,1.0,13801000.000000931,120000000.0,mutable
+Fwd PSH Flags,0.0,0.0,0.0,1.0,1.0,fixed
+Fwd Header Length,0.0,20.0,64.0,1032.0,38476.0,mutable
+Bwd Header Length,0.0,0.0,40.0,1232.0,59336.0,mutable
+Fwd Packets/s,0.008486933074891567,0.04610043477267027,62.81407165527344,666666.6875,3000000.0,mutable
+Bwd Packets/s,0.0,0.0,31.68649387359619,125000.0,2000000.0,mutable
+Min Packet Length,0.0,0.0,0.0,64.0,1306.0,mutable
+Max Packet Length,0.0,0.0,83.0,10136.0,24820.0,mutable
+Packet Length Mean,0.0,0.0,56.0,1194.5999755859375,2920.0,mutable
+Packet Length Std,0.0,0.0,23.55207061767578,2702.382722167969,4361.2685546875,mutable
+Packet Length Variance,0.0,0.0,554.7000122070312,7302873.150000002,19000000.0,mutable
+FIN Flag Count,0.0,0.0,0.0,1.0,1.0,fixed
+RST Flag Count,0.0,0.0,0.0,0.0,1.0,fixed
+PSH Flag Count,0.0,0.0,0.0,1.0,1.0,fixed
+ACK Flag Count,0.0,0.0,0.0,1.0,1.0,fixed
+URG Flag Count,0.0,0.0,0.0,1.0,1.0,fixed
+Down/Up Ratio,0.0,0.0,1.0,2.0,11.0,mutable
+Average Packet Size,0.0,0.0,71.5,1327.0,3337.142822265625,mutable
+Init_Win_bytes_forward,-1.0,-1.0,274.0,65535.0,65535.0,fixed
+Init_Win_bytes_backward,-1.0,-1.0,0.0,33304.0,65535.0,fixed
+act_data_pkt_fwd,0.0,0.0,1.0,20.0,1253.0,mutable
+min_seg_size_forward,0.0,20.0,32.0,40.0,60.0,fixed
+Active Mean,0.0,0.0,0.0,690194.2756250021,100000000.0,mutable
+Active Std,0.0,0.0,0.0,719530.0256250041,35700000.0,mutable
+Active Max,0.0,0.0,0.0,2516243.110000008,100000000.0,mutable
+Active Min,0.0,0.0,0.0,314076.29000000213,100000000.0,mutable
+Idle Mean,0.0,0.0,0.0,100000000.0,120000000.0,mutable
+Idle Std,0.0,0.0,0.0,1415987.3400000003,74200000.0,mutable
+Idle Max,0.0,0.0,0.0,100000000.0,120000000.0,mutable
+Idle Min,0.0,0.0,0.0,100000000.0,120000000.0,mutable
